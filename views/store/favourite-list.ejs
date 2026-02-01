@@ -1,0 +1,75 @@
+<%- include('../partials/head')%>
+  <body class="bg-gray-100 min-h-screen">
+
+    <!-- Navbar -->
+    <%- include('../partials/header')%>
+
+      <!-- Main content -->
+      <main class="min-h-screen flex flex-col items-center justify-start mt-20 px-4 bg-gray-50">
+
+        <!-- Heading -->
+        <h1 class="text-4xl md:text-5xl font-extrabold text-blue-600 mb-6">
+           Here are your favourites
+        </h1>
+
+
+
+        <!-- Homes List -->
+        <ul class="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          <% favouriteHomes.forEach(home=> { %>
+            <li class="bg-white rounded-2xl shadow-lg overflow-hidden
+             hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+
+              <!-- Image -->
+              <div class="h-48 bg-gray-200">
+                <img src="<%= home.photoUrl %>" alt="<%=home.houseName%>" class="w-full h-full object-cover"
+                  onerror="this.src='https://source.unsplash.com/600x400/?house,home'" />
+
+
+              </div>
+
+              <!-- Content -->
+              <div class="p-5">
+
+                <!-- House Name -->
+                <h2 class="text-xl font-semibold text-gray-800 truncate">
+                  <%= home.houseName %>
+                </h2>
+
+                <!-- Location -->
+                <p class="text-sm text-gray-500 mt-1">
+                  📍 <%= home.location %>
+                </p>
+
+                <!-- Price & Rating -->
+                <div class="flex justify-between items-center mt-4">
+                  <span class="text-lg font-bold text-gray-900">
+                    ₹<%= home.price %>
+                      <span class="text-sm font-medium text-gray-500">/ night</span>
+                  </span>
+
+                  <span class="text-sm text-gray-700 font-medium">
+                    ⭐ <%= home.rating %>
+                  </span>
+                </div>
+                
+              </div>
+              <form action="/favourites/delete/<%= home._id%>" method="POST">
+                <button  class="bg-red-300 p-2" type="submit">
+Remove from Favourite
+                </button>
+              </form>
+              
+            </li>
+            <% }) %>
+
+        </ul>
+
+
+      </main>
+
+
+  </body>
+
+  </html>

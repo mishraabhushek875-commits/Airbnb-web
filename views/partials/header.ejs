@@ -1,0 +1,64 @@
+<header class="bg-white shadow-md p-4 flex justify-between items-center">
+  <div class="text-2xl font-bold text-red-500">airbnb</div>
+
+  <nav class="flex gap-4">
+    
+    <a
+      href="/"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'index')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      airbnb
+    </a>
+    <a
+      href="/homes"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'Home')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      Homes-List
+    </a>
+     <a
+      href="/host/host-home-list"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'host-homes')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      Host Home
+    </a>
+
+    <a
+      href="/host/add-home"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'AddHome')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      Add Home
+    </a>
+    <a
+      href="/favourites"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'favourites')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      Favourites
+    </a>
+    
+    <a
+      href="/bookings"
+      class="px-4 py-2 rounded
+      <%= (typeof currentPage !== 'undefined' && currentPage === 'bookings')
+        ? 'bg-red-500 text-white'
+        : 'text-gray-700 hover:bg-red-100 hover:text-red-500' %>"
+    >
+      Bookings
+    </a>
+    
+  </nav>
+</header>
